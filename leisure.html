@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>布达佩斯娱乐大富翁</title>
+    <link rel="stylesheet" href="leisure.css">
+</head>
+<body>
+
+<div class="game-container">
+    <h1 class="game-title">BUDAPEST FUNPOLY</h1>
+    
+    <div class="monopoly-board">
+        <div class="center-logo">
+            <div class="dice">🎲</div>
+            <p>探索娱乐点</p>
+        </div>
+
+        <div class="cell top start" onclick="showLeisureDetail('thermal')">
+            <div class="type-bar yellow"></div>
+            <div class="content"><span>♨️</span><br>温泉</div>
+        </div>
+        <div class="cell top" onclick="showLeisureDetail('winter_sports')">
+            <div class="type-bar blue"></div>
+            <div class="content"><span>⛸️</span><br>滑冰</div>
+        </div>
+        <div class="cell top" onclick="showLeisureDetail('zoo_circus')">
+            <div class="type-bar green"></div>
+            <div class="content"><span>🐘</span><br>动物园</div>
+        </div>
+
+        <div class="cell right" onclick="showLeisureDetail('shopping')">
+            <div class="type-bar orange"></div>
+            <div class="content"><span>🛍️</span><br>商场</div>
+        </div>
+        <div class="cell right" onclick="showLeisureDetail('kids_play')">
+            <div class="type-bar pink"></div>
+            <div class="content"><span>🎡</span><br>游乐场</div>
+        </div>
+
+        <div class="cell bottom" onclick="showLeisureDetail('museums')">
+            <div class="type-bar purple"></div>
+            <div class="content"><span>🎨</span><br>博物馆</div>
+        </div>
+        <div class="cell bottom" onclick="showLeisureDetail('nightlife')">
+            <div class="type-bar red"></div>
+            <div class="content"><span>🍺</span><br>酒吧</div>
+        </div>
+
+        <div class="cell left" onclick="showLeisureDetail('chinese_ent')">
+            <div class="type-bar gold"></div>
+            <div class="content"><span>🎤</span><br>华人KTV</div>
+        </div>
+    </div>
+</div>
+
+<div id="healthModal" class="health-modal">
+    <div class="modal-inner">
+        <div class="modal-header">
+            <div class="modal-handle"></div>
+            <span class="close-icon" onclick="closeHealthModal()">×</span>
+        </div>
+        <div id="healthContent"></div>
+    </div>
+</div>
+
+<script src="leisure-data.js"></script>
+<script src="leisure.js"></script>
+</body>
+</html>

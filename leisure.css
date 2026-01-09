@@ -1,0 +1,102 @@
+body, html {
+    margin: 0; padding: 0;
+    width: 100%; height: 100%;
+    background-color: #CDE6D0; /* 大富翁经典绿背景 */
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px;
+}
+
+.game-title {
+    font-size: 24px;
+    font-weight: 900;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px white;
+}
+
+/* 棋盘核心：3x4 网格布局 */
+.monopoly-board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(4, 110px);
+    gap: 8px;
+    background: #2c3e50;
+    padding: 10px;
+    border: 5px solid #2c3e50;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* 格子基础样式 */
+.cell {
+    background: #fdfdfd;
+    border: 1px solid #ccc;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.cell:active { transform: scale(0.95); }
+
+/* 彩色条 */
+.type-bar { height: 20px; width: 100%; border-bottom: 1px solid #2c3e50; }
+.yellow { background: #f1c40f; }
+.blue   { background: #3498db; }
+.green  { background: #2ecc71; }
+.orange { background: #e67e22; }
+.pink   { background: #fd79a8; }
+.purple { background: #9b59b6; }
+.red    { background: #e74c3c; }
+.gold   { background: #f39c12; }
+
+.content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 11px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.content span { font-size: 24px; margin-bottom: 4px; }
+
+/* 棋盘中心 */
+.center-logo {
+    grid-column: 2 / 3;
+    grid-row: 2 / 4;
+    background: #fdfdfd;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px dashed #bdc3c7;
+}
+
+.dice { font-size: 40px; animation: roll 2s infinite; }
+@keyframes roll {
+    0% { transform: rotate(0); }
+    20% { transform: rotate(90deg); }
+    40% { transform: rotate(180deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 之前复用的弹窗样式 (部分关键代码) */
+.health-modal {
+    position: fixed; bottom: -100%; left: 0; width: 100%; height: 85%;
+    background: white; z-index: 2000; border-radius: 25px 25px 0 0;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.2); transition: bottom 0.4s;
+}
+.health-modal.active { bottom: 0; }
+.modal-header { height: 50px; position: sticky; top: 0; background: white; border-bottom: 1px solid #eee; display: flex; justify-content: center; align-items: center; }
+.close-icon { position: absolute; right: 20px; font-size: 30px; cursor: pointer; padding: 10px; }

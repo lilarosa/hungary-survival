@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>匈牙利求生指南 | Budapest Survival</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="dashboard-page">
+    <header class="hero-section">
+        <div class="brand">
+            <h1>匈牙利求生指南</h1>
+            <p>Szia! 既来之，则安之。</p>
+        </div>
+        
+        <div class="survival-status-card">
+            <div class="status-info">
+                <span>生存等级：新人小白</span>
+                <span class="level-tag">LV.1</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+    </header>
+
+    <section class="widget-row">
+        <div class="widget">
+            <span class="w-icon">🌦️</span>
+            <div class="w-data">
+                <span class="w-label">布达佩斯</span>
+                <span class="w-val">12°C / 4°C</span>
+            </div>
+        </div>
+        <div class="widget">
+            <span class="w-icon">💹</span>
+            <div class="w-data">
+                <span class="w-label">实时汇率</span>
+                <span class="w-val">1¥ ≈ 51.2 Ft</span>
+            </div>
+        </div>
+        <div class="widget urgent" onclick="window.location.href='tel:112'">
+            <span class="w-icon">🚨</span>
+            <div class="w-data">
+                <span class="w-label">紧急求助</span>
+                <span class="w-val">112</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="module-grid">
+        <div class="node-card culture" onclick="location.href='culture.html'">
+            <div class="node-icon">🧍‍♀️</div>
+            <h3>人在匈牙利</h3>
+            <p>落地安顿 · 办证流程</p>
+        </div>
+
+        <div class="node-card language" onclick="location.href='language.html'">
+            <div class="node-icon">🗣️</div>
+            <h3>说点能用的</h3>
+            <p>超市 · 餐厅 · 应急口语</p>
+        </div>
+
+        <div class="node-card rules" onclick="location.href='lifestyle.html'">
+            <div class="node-icon">⚖️</div>
+            <h3>生活管家</h3>
+            <p>法律法规 · 办事流程</p>
+        </div>
+
+        <div class="node-card danger" onclick="location.href='safety.html'">
+            <div class="node-icon">🧨</div>
+            <h3>别踩雷</h3>
+            <p>治安黑点 · 常见骗局</p>
+        </div>
+
+        <div class="node-card health" onclick="location.href='healthcare.html'">
+            <div class="node-icon">🏥</div>
+            <h3>生病怎么办</h3>
+            <p>公立医院 · 私立诊所</p>
+        </div>
+
+        <div class="node-card life" onclick="location.href='leisure.html'">
+            <div class="node-icon">🌿</div>
+            <h3>活着不只上班</h3>
+            <p>周末市集 · 温泉社交</p>
+        </div>
+    </section>
+
+    <footer class="dial-section">
+        <h3>快速联络快捷键</h3>
+        <div class="dial-group">
+            <a href="tel:107" class="dial-btn">👮 报警</a>
+            <a href="tel:104" class="dial-btn">🚑 急救</a>
+            <a href="tel:+3614133300" class="dial-btn">🇨🇳 使馆</a>
+        </div>
+    </footer>
+</main>
+
+<script>
+    // 页面加载后自动跑进度条
+    window.onload = () => {
+        document.getElementById('progressFill').style.width = '25%';
+    };
+    // 在 index.html 的 <script> 标签中加入
+function updateHomeProgress() {
+    const progress = localStorage.getItem('survivalProgress') || 0;
+    const fill = document.getElementById('progressFill');
+    const label = document.querySelector('.status-info span'); // 获取“新人小白”文字处
+
+    if(fill) {
+        fill.style.width = progress + '%';
+    }
+    
+    // 根据进度更改头衔
+    if(label) {
+        if(progress > 80) label.innerText = "生存等级：匈牙利老炮";
+        else if(progress > 40) label.innerText = "生存等级：熟练居民";
+        else label.innerText = "生存等级：新人小白";
+    }
+}
+
+// 每次回到主页时执行
+window.addEventListener('pageshow', updateHomeProgress);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>匈牙利就医指南 - 思维导图</title>
+    <link rel="stylesheet" href="healthcare.css">
+</head>
+<body>
+
+<div class="mindmap-wrapper">
+    <svg class="mindmap-svg">
+        <line x1="50%" y1="50%" x2="50%" y2="15%" /> <line x1="50%" y1="50%" x2="15%" y2="50%" /> <line x1="50%" y1="50%" x2="85%" y2="50%" /> <line x1="50%" y1="50%" x2="50%" y2="85%" /> </svg>
+
+    <div class="node root">
+        <div class="main-circle">🩺</div>
+        <span>生病了怎么办？</span>
+    </div>
+
+    <div class="node branch emergency" onclick="showHealthDetail('emergency')">
+        <div class="icon-box">🆘</div>
+        <div class="label">急诊/救护车<br><small>112 / Sürgősségi</small></div>
+    </div>
+
+    <div class="node branch gp" onclick="showHealthDetail('gp')">
+        <div class="icon-box">👨‍⚕️</div>
+        <div class="label">家庭医生<br><small>Háziorvos</small></div>
+    </div>
+
+    <div class="node branch pharmacy" onclick="showHealthDetail('pharmacy')">
+        <div class="icon-box">💊</div>
+        <div class="label">买药/药店<br><small>Gyógyszertár</small></div>
+    </div>
+
+    <div class="node branch specialist" onclick="showHealthDetail('specialist')">
+        <div class="icon-box">🦷</div>
+        <div class="label">专科/牙医<br><small>Szakrendelő</small></div>
+    </div>
+</div>
+
+<div id="healthModal" class="health-modal">
+    <div class="modal-inner">
+        <div class="modal-header">
+            <div class="modal-handle"></div>
+            <span class="close-icon" onclick="closeHealthModal()">×</span>
+        </div>
+        <div id="healthContent"></div>
+    </div>
+</div>
+<script src="healthcare-data.js"></script>
+<script src="healthcare.js"></script>
+</body>
+</html>
