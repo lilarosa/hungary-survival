@@ -1,5 +1,7 @@
 # 🇭🇺 匈牙利求生指南 (Budapest Survival Guide)
 
+https://lilarosa.github.io/hungary-survival/
+
 这是一款专为在匈牙利生活、学习和工作的华人设计的轻量级 Web App。它包含了从落地第一天到长期居住所需的各种实战攻略、税务计算以及安顿计划。
 
 ## ✨ 核心功能
