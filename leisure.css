@@ -5,6 +5,7 @@ body, html {
     background-color: #CDE6D0; /* 大富翁绿 */
     font-family: -apple-system, "SF Pro Text", sans-serif;
     overflow-x: hidden;
+     padding-bottom: 80px; 
 }
 
 .game-container {
@@ -177,34 +178,28 @@ body, html {
     color: #64748b;
     font-size: 13px;
 }
-.back-home-btn {
-    position: fixed;    /* 关键：固定定位，不随页面滑动 */
-    top: 15px;         /* 距离顶部距离 */
-    right: 15px;       /* 移到右侧 */
-    z-index: 2001;     /* 确保层级高于弹窗(2000)和内容 */
+.back-home-btn.btn-bottom {
+    /* 强制重置位置，防止它被之前的左上角代码覆盖 */
+    top: auto !important;
+    left: auto !important;
     
+    /* 重新设定右下角 */
+    right: 20px !important;
+    bottom: 30px !important;
+    
+    /* 必须是 fixed 才能浮在屏幕上 */
+    position: fixed !important;
+    
+    /* 其他样式保持 */
+    z-index: 9999 !important;
+    background: white;
+    padding: 10px 18px;
+    border-radius: 50px;
+    border: 2px solid #2c3e50;
+    font-weight: bold;
     display: flex;
     align-items: center;
-    background: white;
-    padding: 6px 12px;
-    border-radius: 20px;
-    text-decoration: none;
-    color: #2c3e50;
-    font-weight: bold;
-    font-size: 13px;
-    
-    /* 边框和阴影增加质感 */
-    border: 2px solid #2c3e50; 
-    box-shadow: 4px 4px 0px rgba(44, 62, 80, 0.2);
-    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
 }
 
-.back-home-btn:active {
-    transform: translate(2px, 2px); /* 点击时的下沉感 */
-    box-shadow: 0px 0px 0px rgba(44, 62, 80, 0.2);
-}
-
-.back-home-btn .icon {
-    margin-right: 4px;
-    font-size: 16px;
-}
+/* 娱乐版面特有：给内容区域底部增加留白，防止按钮挡住最后一行字 */
