@@ -99,3 +99,34 @@ body { background: #fdfdfd; font-family: sans-serif; margin: 0; }
 }
 
 .task-footer { background: #f9f9f9; padding: 10px; border-radius: 8px; font-size: 12px; color: #7f8c8d; border-top: 1px dashed #ddd; }
+.back-home-btn {
+    position: fixed;    /* 关键：固定定位，不随页面滑动 */
+    top: 15px;         /* 距离顶部距离 */
+    right: 15px;       /* 移到右侧 */
+    z-index: 2001;     /* 确保层级高于弹窗(2000)和内容 */
+    
+    display: flex;
+    align-items: center;
+    background: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: #2c3e50;
+    font-weight: bold;
+    font-size: 13px;
+    
+    /* 边框和阴影增加质感 */
+    border: 2px solid #2c3e50; 
+    box-shadow: 4px 4px 0px rgba(44, 62, 80, 0.2);
+    transition: all 0.2s ease;
+}
+
+.back-home-btn:active {
+    transform: translate(2px, 2px); /* 点击时的下沉感 */
+    box-shadow: 0px 0px 0px rgba(44, 62, 80, 0.2);
+}
+
+.back-home-btn .icon {
+    margin-right: 4px;
+    font-size: 16px;
+}

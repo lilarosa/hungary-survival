@@ -6,7 +6,12 @@ body, html {
     overflow: hidden;
 }
 
-.mindmap-wrapper { position: relative; width: 100vw; height: 100vh; }
+.mindmap-wrapper { position: relative; 
+    width: 100vw; 
+    /* 修复点1：使用 85vh 腾出底部空间，或者用 calc 减去底栏高度 */
+    height: 85vh; 
+    /* 修复点2：如果还是靠下，可以给一个负的 margin-top 或者 padding */
+    margin-top: -5vh; }
 .mindmap-svg { position: absolute; width: 100%; height: 100%; z-index: 1; }
 .mindmap-svg line { stroke: #b2bec3; stroke-width: 2; stroke-dasharray: 4; }
 
@@ -28,12 +33,12 @@ body, html {
 .branch small { font-size: 9px; color: #636e72; display: block; }
 
 /* 六个方向的精确坐标 */
-.n1 { top: 15%; left: 50%; } /* 正上 */
-.n2 { top: 30%; left: 85%; } /* 右上 */
-.n3 { top: 70%; left: 85%; } /* 右下 */
-.n4 { top: 85%; left: 50%; } /* 正下 */
-.n5 { top: 70%; left: 15%; } /* 左下 */
-.n6 { top: 30%; left: 15%; } /* 左上 */
+.n1 { top: 18%; left: 50%; } /* 原 15% -> 改 18%，稍微往下挪 */
+.n2 { top: 32%; left: 85%; } /* 原 30% -> 改 32% */
+.n3 { top: 65%; left: 85%; } /* 原 70% -> 改 65%，右下往上提 */
+.n4 { top: 80%; left: 50%; } /* 原 85% -> 改 80%，正下往上提 */
+.n5 { top: 65%; left: 15%; } /* 原 70% -> 改 65%，左下往上提 */
+.n6 { top: 32%; left: 15%; } /* 原 30% -> 改 32% */
 
 /* 弹窗样式 */
 .health-modal {
@@ -61,3 +66,34 @@ body, html {
 .phrase-card .hu { font-weight: bold; color: #1e293b; }
 .phrase-card .zh { color: #64748b; font-size: 13px; margin-top: 4px; }
 .tips-box { margin-top: 25px; padding: 15px; background: #fffbeb; border-radius: 12px; color: #b45309; font-size: 13px; }
+.back-home-btn {
+    position: fixed;    /* 关键：固定定位，不随页面滑动 */
+    top: 15px;         /* 距离顶部距离 */
+    right: 15px;       /* 移到右侧 */
+    z-index: 2001;     /* 确保层级高于弹窗(2000)和内容 */
+    
+    display: flex;
+    align-items: center;
+    background: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: #2c3e50;
+    font-weight: bold;
+    font-size: 13px;
+    
+    /* 边框和阴影增加质感 */
+    border: 2px solid #2c3e50; 
+    box-shadow: 4px 4px 0px rgba(44, 62, 80, 0.2);
+    transition: all 0.2s ease;
+}
+
+.back-home-btn:active {
+    transform: translate(2px, 2px); /* 点击时的下沉感 */
+    box-shadow: 0px 0px 0px rgba(44, 62, 80, 0.2);
+}
+
+.back-home-btn .icon {
+    margin-right: 4px;
+    font-size: 16px;
+}

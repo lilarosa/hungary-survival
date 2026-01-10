@@ -7,7 +7,10 @@
     <link rel="stylesheet" href="language.css">
 </head>
 <body>
-
+<a href="index.html" class="back-home-btn">
+    <span class="icon">🏠</span>
+    <span class="text">主页</span>
+</a>
 <div class="app-container">
     <header class="dashboard-header">
         <div class="header-content">
@@ -18,26 +21,73 @@
 
     <main class="scroll-area">
         <section class="section-block">
-            <h3 class="section-title">✨ 万能工具词</h3>
-            <div class="vocab-grid">
-                <div class="vocab-item" onclick="openTreasure('Nincs', '<b>万能词：没有/没/空</b><br>Nincs pénz (没钱)<br>Nincs kaja (没吃的)')">
-                    <div class="v-icon">🍾</div>
-                    <div class="v-label">没有</div>
-                </div>
-                <div class="vocab-item" onclick="openTreasure('Kérek', '<b>万能词：我要/请给我</b><br>Kérek vizet (我要水)<br>Kérek szatyrot (要个袋子)')">
-                    <div class="v-icon">🎁</div>
-                    <div class="v-label">我要</div>
-                </div>
-                <div class="vocab-item" onclick="openTreasure('Hol van?', '<b>万能公式：在哪？</b><br>Hol van a bolt? (商店在哪？)')">
-                    <div class="v-icon">🗝️</div>
-                    <div class="v-label">在哪</div>
-                </div>
-                <div class="vocab-item" onclick="openTreasure('Kész', '<b>常用语：好了/搞定</b><br>Kész! 办完或吃完直接说')">
-                    <div class="v-icon">💰</div>
-                    <div class="v-label">好了</div>
-                </div>
-            </div>
-        </section>
+    <h3 class="section-title">✨ 万能工具词 (左右滑动)</h3>
+    <div class="vocab-grid">
+        <div class="vocab-item" onclick="openTreasure('Nincs', '<b>没有/没/空</b><br>Nincs pénz (没钱)<br>Nincs kaja (没吃的)')">
+            <div class="v-icon">🍾</div><div class="v-label">没有</div>
+        </div>
+        <div class="vocab-item" onclick="openTreasure('Kérek', '<b>我要/请给我</b><br>Kérek vizet (要水)<br>Kérek szatyrot (要袋子)')">
+            <div class="v-icon">🎁</div><div class="v-label">我要</div>
+        </div>
+        <div class="vocab-item" onclick="openTreasure('Hol van?', '<b>在哪？</b><br>Hol van a bolt? (商店在哪？)')">
+            <div class="v-icon">🗝️</div><div class="v-label">在哪</div>
+        </div>
+        <div class="vocab-item" onclick="openTreasure('Kész', '<b>好了/搞定</b><br>Kész! 办完或吃完直接说')">
+            <div class="v-icon">💰</div><div class="v-label">好了</div>
+        </div>
+
+        <div class="vocab-item" onclick="openTreasure('Szia', '<b>你好/再见</b><br>万能招呼，见面再见都能说')">
+            <div class="v-icon">👋</div><div class="v-label">你好</div>
+        </div>
+        <div class="vocab-item" onclick="openTreasure('Köszönöm', '<b>谢谢</b><br>简写: Köszi')">
+            <div class="v-icon">🙏</div><div class="v-label">谢谢</div>
+        </div>
+        <div class="vocab-item" onclick="openTreasure('Igen / Nem', '<b>是 / 不是</b><br>点头Yes，摇头No')">
+            <div class="v-icon">⚖️</div><div class="v-label">是非</div>
+        </div>
+        <div class="vocab-item" onclick="openTreasure('Bocsánat', '<b>对不起/劳驾</b><br>借过或者想引起注意时说')">
+            <div class="v-icon">🙇</div><div class="v-label">抱歉</div>
+        </div>
+        <div class="vocab-item" onclick="openTreasure('Tessék', '<b>给/请/什么事？</b><br>给别人东西或接电话时说')">
+            <div class="v-icon">🤲</div><div class="v-label">给您</div>
+        </div>
+        <div class="vocab-item" onclick="openTreasure('Értem', '<b>明白了</b><br>表示听懂了')">
+            <div class="v-icon">💡</div><div class="v-label">懂了</div>
+        </div>
+
+        <div class="vocab-item" onclick="openTreasure('Mennyi?', '<b>多少钱？</b><br>买东西必备')">
+            <div class="v-icon">🏷️</div><div class="v-label">多少</div>
+        </div>
+        <div class="vocab-item" onclick="openTreasure('Segítség!', '<b>救命/帮帮忙</b><br>紧急情况大喊')">
+            <div class="v-icon">🆘</div><div class="v-label">求助</div>
+        </div>
+        <div class="vocab-item" onclick="openTreasure('Finom', '<b>好吃/美味</b><br>夸奖厨师必备')">
+            <div class="v-icon">😋</div><div class="v-label">好吃</div>
+        </div>
+        <div class="vocab-item" onclick="openTreasure('Most', '<b>现在</b><br>强调立刻马上')">
+            <div class="v-icon">⏰</div><div class="v-label">现在</div>
+        </div>
+        <div class="vocab-item" onclick="openTreasure('Itt / Ott', '<b>这里 / 那里</b><br>指路神器')">
+            <div class="v-icon">📍</div><div class="v-label">方位</div>
+        </div>
+
+        <div class="vocab-item" onclick="openTreasure('Éhes vagyok', '<b>我饿了</b><br>饭馆点餐前戏')">
+            <div class="v-icon">🍽️</div><div class="v-label">我饿</div>
+        </div>
+        <div class="vocab-item" onclick="openTreasure('Számla', '<b>账单</b><br>结账时说: Számlát kérek')">
+            <div class="v-icon">🧾</div><div class="v-label">账单</div>
+        </div>
+        <div class="vocab-item" onclick="openTreasure('Nyitva / Zárva', '<b>营业中 / 已打烊</b><br>看门上的牌子')">
+            <div class="v-icon">🚪</div><div class="v-label">开门</div>
+        </div>
+        <div class="vocab-item" onclick="openTreasure('Ingyen', '<b>免费</b><br>最受欢迎的词')">
+            <div class="v-icon">🆓</div><div class="v-label">免费</div>
+        </div>
+        <div class="vocab-item" onclick="openTreasure('Várj', '<b>稍等</b><br>让对方等一下')">
+            <div class="v-icon">⏳</div><div class="v-label">稍等</div>
+        </div>
+    </div>
+</section>
 
         <section class="section-block">
             <h3 class="section-title">💎 进阶生存策略 (会员专享)</h3>
@@ -45,7 +95,7 @@
                 <div id="btn-formula" class="pro-card lock" onclick="handleProClick('语序公式')">
                     <div class="pro-meta">
                         <span class="pro-tag">公式</span>
-                        <h4>20个永不出错的积木公式</h4>
+                        <h4>永不出错的积木公式</h4>
                     </div>
                     <div class="pro-lock-icon">🔒</div>
                 </div>
@@ -69,7 +119,7 @@
         </section>
 
         <section class="section-block">
-            <h3 class="section-title">🗺️ 场景模拟</h3>
+            <h3 class="section-title">🗺️ 实用场景模拟</h3>
             <div class="scene-stack">
             <div class="scene-card office" onclick="showScene('office')">
     <div class="scene-visual">☕</div>

@@ -71,7 +71,7 @@ nightlife: {
         ]
     },
     outside_budapest: {
-        title: "🏰 站外景点 (Out of Budapest)",
+        title: "🏰 其他城市景点 (Out of Budapest)",
         process: "<strong>核心目的地：</strong><br>1. <b>Szentendre (山丹丹)</b>：艺术小镇，HEV火车直达。<br>2. <b>Balaton (巴拉顿湖)</b>：匈牙利之海，夏季必选。<br>3. <b>Visegrád (维谢格拉德)</b>：彩云古堡，看多瑙河大拐弯。",
         docs: "需带：MÁV火车票、舒适的徒步鞋。",
         notes: "💡 提示：去巴拉顿建议坐高铁(InterCity)，2小时左右到。",

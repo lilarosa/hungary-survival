@@ -135,23 +135,46 @@ function openTreasure(title, text) {
 function closeTreasure() { document.getElementById('treasureBubble').classList.remove('active'); }
 function closeModal() { document.getElementById('studyModal').style.display = 'none'; }
 
+// --- 1. 全局状态初始化 ---
+// 这里是修复重点：必须先定义 isProUnlocked 变量
+// isProUnlocked 已在文件顶部声明
+
+// --- 2. 核心支付弹窗逻辑 ---
 function showPayWall(name) {
-    const container = document.getElementById('modalContent');
+    // 修复：确保你的 HTML 里有这个 ID，或者统一改为 healthContent
+    const container = document.getElementById('healthContent') || document.getElementById('modalContent');
+    const modal = document.getElementById('healthModal') || document.getElementById('studyModal');
+    
+    if (!container || !modal) {
+        console.error("找不到弹窗容器！请检查 HTML 中的 ID");
+        return;
+    }
+
+    const defaultAmount = 5;
+
     container.innerHTML = `
         <div class="paywall-box" style="text-align: center; padding: 10px;">
             <div class="pro-tag" style="background:#fef3c7; color:#d97706; padding:4px 12px; border-radius:8px; font-size:12px; font-weight:bold; display:inline-block; margin-bottom:15px;">💎 PRO 专属内容</div>
-            
             <h2 style="margin: 0 0 10px 0; color:#1e293b;">解锁《${name}》</h2>
             
-            <p style="color:#64748b; font-size:14px; line-height:1.6; margin-bottom:20px;">
+            <div style="color:#64748b; font-size:14px; line-height:1.6; margin-bottom:15px;">
                 为了支持该项目的持续更新，<br>
-                请支付一份 <b>19.9 元</b> 的咖啡费。
-            </p>
+                请支付一份 
+                <input type="number" id="coffeePrice" value="${defaultAmount}" 
+                    style="width: 65px; border:none; border-bottom: 2px solid #d97706; background:transparent; font-weight:bold; color:#d97706; text-align:center; outline:none; font-size:20px;"> 
+                <b> 元</b> 的咖啡费。
+            </div>
+
+            <div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 20px;">
+                <button onclick="document.getElementById('coffeePrice').value=5" style="padding:5px 12px; border:1px solid #e2e8f0; background:white; border-radius:8px; font-size:12px; color:#64748b; cursor:pointer;">☕ 5元</button>
+                <button onclick="document.getElementById('coffeePrice').value=10" style="padding:5px 12px; border:1px solid #e2e8f0; background:white; border-radius:8px; font-size:12px; color:#64748b; cursor:pointer;">🍰 10元</button>
+                <button onclick="document.getElementById('coffeePrice').value=20" style="padding:5px 12px; border:1px solid #e2e8f0; background:white; border-radius:8px; font-size:12px; color:#64748b; cursor:pointer;">🍔 20元</button>
+            </div>
             
             <div class="qr-container" style="display: flex; justify-content: center; align-items: center; margin-bottom: 20px;">
                 <div style="background:#f1f5f9; padding:15px; border-radius:20px; border:2px dashed #cbd5e1;">
                     <img src="images/pay_code.png" alt="请放入收款码" style="width:180px; height:180px; display:block; border-radius:10px;">
-                    <p style="font-size:12px; color:#94a3b8; margin-top:10px; margin-bottom:0;">[ 扫码支付后点击下方按钮 ]</p>
+                    <p style="font-size:12px; color:#94a3b8; margin-top:10px; margin-bottom:0;">[ 长按保存或识别二维码 ]</p>
                 </div>
             </div>
             
@@ -160,31 +183,43 @@ function showPayWall(name) {
             </button>
             
             <p style="font-size:12px; color:#94a3b8; margin-top:20px;">
-                支付时请备注 GitHub ID: <b>lilarosa</b><br>
+            1. 输入你想打赏的金额 <br> 2. 保存上方二维码 <br> 3. 打开微信或支付宝扫码支付 <br> 
+                支付时请备注 匈牙利生存指南 <br>
                 支付后若未自动弹出暗号，请联系作者
             </p>
         </div>
     `;
-    document.getElementById('studyModal').style.display = 'flex';
+
+    // 激活弹窗
+    modal.classList.add('active');
+    // 如果你之前的逻辑是 display: flex，请统一
+    modal.style.display = 'flex'; 
 }
 
+// --- 3. 解锁逻辑 ---
 function tryUnlock() {
     const code = prompt("请输入暗号：");
-    if (["LILAROSA", "SZIA2026"].includes(code?.toUpperCase())) {
+    // 增加防御逻辑，防止 code 为空报错
+    if (code && ["LILAROSA", "SZIA2026"].includes(code.toUpperCase().trim())) {
         localStorage.setItem('lilarosa_pro_unlocked', 'true');
-        alert("🎉 解锁成功！");
+        alert("🎉 解锁成功！页面即将刷新呈现 Pro 内容。");
         location.reload();
     } else {
-        alert("❌ 暗号不对哦");
+        alert("❌ 暗号不对哦，请检查备注或联系作者。");
     }
 }
 
+// --- 4. 界面更新逻辑 ---
 function updateVipUI() {
     if(isProUnlocked) {
         document.querySelectorAll('.pro-lock-icon').forEach(el => el.innerText = '🔓');
         document.querySelectorAll('.pro-card').forEach(el => el.classList.remove('lock'));
     }
 }
+
+// 页面加载完成后自动运行
+window.onload = updateVipUI;
+
 
 // 点击对话弹出“大字报”或提醒
 function showBigAlert(h, c) {
