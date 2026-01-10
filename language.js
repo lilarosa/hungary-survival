@@ -11,25 +11,30 @@ document.addEventListener('DOMContentLoaded', () => {
 // --- 3. 核心功能：显示场景内容 ---
 function showScene(sceneKey) {
     const scene = sceneData[sceneKey];
-    if (!scene) {
-        console.error("未找到场景数据:", sceneKey);
-        return;
-    }
+    if (!scene) return;
 
     const container = document.getElementById('modalContent');
-    let html = `<div class="scene-header"><h2>${scene.title}</h2></div>`;
+    
+    // 解决溢出问题：给容器增加一个滚动包装层
+    let html = `
+        <div class="scene-header" style="position:sticky; top:0; background:white; z-index:10; padding-bottom:10px; border-bottom:2px solid #f0f2f5;">
+            <h2 style="margin:0;">${scene.title}</h2>
+        </div>
+        <div class="scene-scroll-body" style="overflow-y:auto; max-height:65vh; padding-top:15px;">
+    `;
     
     scene.categories.forEach(cat => {
-        html += `<h3 class="cat-title" style="color:#4a90e2; margin-top:15px; border-bottom:1px solid #eee;">📌 ${cat.name}</h3>`;
+        html += `<h3 class="cat-title" style="color:#4a90e2; margin-top:15px;">📌 ${cat.name}</h3>`;
         cat.list.forEach(item => {
             html += `
-                <div class="dialog-item" onclick="showBigAlert('${item.h}', '${item.c}')" style="padding:12px 0; border-bottom:1px solid #f5f5f5; cursor:pointer;">
-                    <p style="font-weight:bold; margin:0; font-size:1.1rem;">${item.h}</p>
-                    <p style="color:#666; margin:4px 0 0 0;">${item.c}</p>
+                <div class="dialog-item" onclick="showBigAlert('${item.h}', '${item.c}')" style="padding:12px; background:#f8fafc; border-radius:12px; margin-bottom:10px; border-left:4px solid #4a90e2;">
+                    <p style="font-weight:bold; margin:0;">${item.h}</p>
+                    <p style="color:#64748b; margin:5px 0 0 0; font-size:14px;">${item.c}</p>
                 </div>`;
         });
     });
     
+    html += `</div>`; // 闭合滚动层
     container.innerHTML = html;
     document.getElementById('studyModal').style.display = 'flex';
 }
@@ -95,20 +100,25 @@ function renderEmotions() {
 
 function renderVocab500() {
     const container = document.getElementById('modalContent');
+    // 强制重新读取最新状态，防止变量污染
+    const currentStatus = localStorage.getItem('lilarosa_pro_unlocked') === 'true';
+    
     let html = `<h3>📖 核心生存 500 词</h3>`;
     let count = 0;
     vocab500Data.forEach(section => {
         html += `<h4 style="color:#4a90e2">${section.cat}</h4>`;
         section.list.forEach(item => {
             count++;
-            const locked = !isProUnlocked && count > 15;
-            html += `<div style="padding:8px 0; border-bottom:1px dotted #ccc; ${locked ? 'filter:blur(3px); opacity:0.5;' : ''}">
-                        <b>${locked ? '••••' : item.h}</b> : ${locked ? '🔒解锁可见' : item.z}
+            // 如果没解锁 且 超过15个词，执行模糊
+            const locked = !currentStatus && count > 15;
+            html += `<div style="padding:8px 0; border-bottom:1px dotted #ccc; ${locked ? 'filter:blur(4px); opacity:0.6;' : ''}">
+                        <b>${locked ? '••••••' : item.h}</b> : ${locked ? '🔒 解锁后可见' : item.z}
                      </div>`;
         });
     });
-    if (!isProUnlocked) {
-        html += `<button onclick="showPayWall('500词')" style="width:100%; margin-top:20px; padding:15px; background:#4a90e2; color:white; border:none; border-radius:10px;">解锁完整词库</button>`;
+    
+    if (!currentStatus) {
+        html += `<button onclick="showPayWall('500词')" style="width:100%; margin-top:20px; padding:15px; background:#4a90e2; color:white; border:none; border-radius:10px; font-weight:bold;">解锁完整 500 词库</button>`;
     }
     container.innerHTML = html;
     document.getElementById('studyModal').style.display = 'flex';
@@ -126,12 +136,35 @@ function closeTreasure() { document.getElementById('treasureBubble').classList.r
 function closeModal() { document.getElementById('studyModal').style.display = 'none'; }
 
 function showPayWall(name) {
-    document.getElementById('modalContent').innerHTML = `
-        <div style="text-align:center; padding:20px;">
-            <h3>💎 解锁《${name}》</h3>
-            <p>需暗号解锁高级功能</p>
-            <button onclick="tryUnlock()" style="width:100%; padding:15px; background:#4a90e2; color:white; border:none; border-radius:12px;">输入暗号解锁</button>
-        </div>`;
+    const container = document.getElementById('modalContent');
+    container.innerHTML = `
+        <div class="paywall-box" style="text-align: center; padding: 10px;">
+            <div class="pro-tag" style="background:#fef3c7; color:#d97706; padding:4px 12px; border-radius:8px; font-size:12px; font-weight:bold; display:inline-block; margin-bottom:15px;">💎 PRO 专属内容</div>
+            
+            <h2 style="margin: 0 0 10px 0; color:#1e293b;">解锁《${name}》</h2>
+            
+            <p style="color:#64748b; font-size:14px; line-height:1.6; margin-bottom:20px;">
+                为了支持该项目的持续更新，<br>
+                请支付一份 <b>19.9 元</b> 的咖啡费。
+            </p>
+            
+            <div class="qr-container" style="display: flex; justify-content: center; align-items: center; margin-bottom: 20px;">
+                <div style="background:#f1f5f9; padding:15px; border-radius:20px; border:2px dashed #cbd5e1;">
+                    <img src="images/pay_code.png" alt="请放入收款码" style="width:180px; height:180px; display:block; border-radius:10px;">
+                    <p style="font-size:12px; color:#94a3b8; margin-top:10px; margin-bottom:0;">[ 扫码支付后点击下方按钮 ]</p>
+                </div>
+            </div>
+            
+            <button class="unlock-btn" onclick="tryUnlock()" style="width:100%; max-width:280px; padding:15px; background:#4a90e2; color:white; border:none; border-radius:15px; font-weight:bold; font-size:16px; cursor:pointer; box-shadow: 0 4px 12px rgba(74,144,226,0.3);">
+                我有暗号，点击解锁
+            </button>
+            
+            <p style="font-size:12px; color:#94a3b8; margin-top:20px;">
+                支付时请备注 GitHub ID: <b>lilarosa</b><br>
+                支付后若未自动弹出暗号，请联系作者
+            </p>
+        </div>
+    `;
     document.getElementById('studyModal').style.display = 'flex';
 }
 
