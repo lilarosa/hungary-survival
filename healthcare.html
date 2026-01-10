@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>匈牙利生活助手 - 生病医疗</title>
+    <title>匈牙利医疗全攻略</title>
     <link rel="stylesheet" href="healthcare.css">
 </head>
 <body>
@@ -11,34 +11,46 @@
 <div class="mindmap-wrapper">
     <svg class="mindmap-svg">
         <line x1="50%" y1="50%" x2="50%" y2="15%"></line>
-        <line x1="50%" y1="50%" x2="18%" y2="50%"></line>
-        <line x1="50%" y1="50%" x2="82%" y2="50%"></line>
+        <line x1="50%" y1="50%" x2="85%" y2="30%"></line>
+        <line x1="50%" y1="50%" x2="85%" y2="70%"></line>
         <line x1="50%" y1="50%" x2="50%" y2="85%"></line>
+        <line x1="50%" y1="50%" x2="15%" y2="70%"></line>
+        <line x1="50%" y1="50%" x2="15%" y2="30%"></line>
     </svg>
 
     <div class="node root">
         <div class="main-circle">🏥</div>
-        <span>生病怎么办</span>
+        <span>医疗向导</span>
     </div>
 
-    <div class="node branch emergency" onclick="openHealthDetail('emergency')">
+    <div class="node branch n1" onclick="openHealthDetail('emergency')">
         <div class="icon-box">🚑</div>
-        <div class="label">紧急/急诊<br><small>Ügyelet</small></div>
+        <div class="label">紧急急诊<br><small>Ügyelet</small></div>
     </div>
 
-    <div class="node branch gp" onclick="openHealthDetail('gp')">
-        <div class="icon-box">👨‍⚕️</div>
-        <div class="label">家庭医生<br><small>Háziorvos</small></div>
+    <div class="node branch n2" onclick="openHealthDetail('pregnancy')">
+        <div class="icon-box">🤰</div>
+        <div class="label">怀孕流程<br><small>Terhesség</small></div>
     </div>
 
-    <div class="node branch pharmacy" onclick="openHealthDetail('pharmacy')">
+    <div class="node branch n3" onclick="openHealthDetail('pharmacy')">
         <div class="icon-box">💊</div>
         <div class="label">药店买药<br><small>Patika</small></div>
     </div>
 
-    <div class="node branch specialist" onclick="openHealthDetail('specialist')">
+    <div class="node branch n4" onclick="openHealthDetail('specialist')">
         <div class="icon-box">🦷</div>
-        <div class="label">牙科/专科<br><small>Szakrendelés</small></div>
+        <div class="label">专科牙科<br><small>Szakrendelés</small></div>
+    </div>
+
+    <div class="node branch n5" onclick="openHealthDetail('newborn')">
+        <div class="icon-box">👶</div>
+        <div class="label">新生儿<br><small>Újszülött</small></div>
+    </div>
+
+    <div class="node branch n6" onclick="openHealthDetail('gp')">
+        <div class="icon-box">👨‍⚕️</div>
+        <div class="label">家庭医生<br><small>Háziorvos</small></div>
     </div>
 </div>
 
@@ -47,11 +59,9 @@
         <div class="modal-handle"></div>
         <div class="close-icon" onclick="closeHealthModal()">×</div>
     </div>
-    <div class="modal-inner" id="healthModalContent">
-        </div>
+    <div class="modal-inner" id="healthModalContent"></div>
 </div>
 
-<script src="healthcare-data.js"></script>
 <script src="healthcare.js"></script>
 </body>
 </html>

@@ -3,117 +3,61 @@ body, html {
     width: 100%; height: 100%;
     background: #f0f7f7;
     font-family: -apple-system, sans-serif;
-    overflow: hidden; /* 禁止背景滚动 */
+    overflow: hidden;
 }
 
-.mindmap-wrapper {
-    position: relative;
-    width: 100vw; height: 100vh;
-}
+.mindmap-wrapper { position: relative; width: 100vw; height: 100vh; }
+.mindmap-svg { position: absolute; width: 100%; height: 100%; z-index: 1; }
+.mindmap-svg line { stroke: #b2bec3; stroke-width: 2; stroke-dasharray: 4; }
 
-.mindmap-svg {
-    position: absolute;
-    width: 100%; height: 100%;
-    z-index: 1;
-}
-
-.mindmap-svg line {
-    stroke: #b2bec3;
-    stroke-width: 2;
-    stroke-dasharray: 4;
-}
-
-.node {
-    position: absolute;
-    z-index: 10;
-    transform: translate(-50%, -50%);
-    text-align: center;
-    cursor: pointer;
-}
-
+.node { position: absolute; z-index: 10; transform: translate(-50%, -50%); text-align: center; cursor: pointer; }
 .root { top: 50%; left: 50%; }
 .main-circle {
-    width: 90px; height: 90px;
-    background: #00b894;
-    border-radius: 50%;
+    width: 80px; height: 80px; background: #00b894; border-radius: 50%;
     display: flex; justify-content: center; align-items: center;
-    font-size: 40px;
-    box-shadow: 0 0 20px rgba(0, 184, 148, 0.4);
-    border: 4px solid white;
+    font-size: 35px; box-shadow: 0 0 20px rgba(0, 184, 148, 0.4); border: 4px solid white;
 }
-.root span { display: block; margin-top: 10px; font-weight: bold; color: #2d3436; }
+.root span { display: block; margin-top: 8px; font-weight: bold; font-size: 14px; }
 
 .branch .icon-box {
-    width: 65px; height: 65px;
-    background: white;
-    border-radius: 20px;
+    width: 60px; height: 60px; background: white; border-radius: 18px;
     display: flex; justify-content: center; align-items: center;
-    font-size: 30px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    border: 2px solid #00b894;
+    font-size: 28px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border: 2px solid #00b894;
 }
-.branch .label { margin-top: 8px; font-size: 13px; font-weight: bold; color: #2d3436; line-height: 1.2; }
-.branch small { color: #636e72; font-weight: normal; font-size: 10px; }
+.branch .label { margin-top: 5px; font-size: 12px; font-weight: bold; color: #2d3436; line-height: 1.2; }
+.branch small { font-size: 9px; color: #636e72; display: block; }
 
-/* 坐标位置 */
-.emergency { top: 15%; left: 50%; }
-.gp { top: 50%; left: 18%; }
-.pharmacy { top: 50%; left: 82%; }
-.specialist { top: 85%; left: 50%; }
+/* 六个方向的精确坐标 */
+.n1 { top: 15%; left: 50%; } /* 正上 */
+.n2 { top: 30%; left: 85%; } /* 右上 */
+.n3 { top: 70%; left: 85%; } /* 右下 */
+.n4 { top: 85%; left: 50%; } /* 正下 */
+.n5 { top: 70%; left: 15%; } /* 左下 */
+.n6 { top: 30%; left: 15%; } /* 左上 */
 
-/* 弹窗抽屉 */
+/* 弹窗样式 */
 .health-modal {
-    position: fixed;
-    bottom: -100%; left: 0;
-    width: 100%; height: 85vh;
-    background: white;
-    z-index: 1000;
-    transition: bottom 0.4s cubic-bezier(0.18, 0.89, 0.32, 1);
-    border-radius: 30px 30px 0 0;
-    box-shadow: 0 -5px 25px rgba(0,0,0,0.15);
-    display: flex;
-    flex-direction: column;
+    position: fixed; bottom: -100%; left: 0; width: 100%; height: 85%;
+    background: white; z-index: 2000; border-radius: 30px 30px 0 0;
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.15); transition: bottom 0.4s ease;
+    display: flex; flex-direction: column;
 }
 .health-modal.active { bottom: 0; }
+.modal-header { padding: 15px; display: flex; justify-content: center; position: relative; border-bottom: 1px solid #f1f5f9; }
+.modal-handle { width: 40px; height: 5px; background: #e2e8f0; border-radius: 10px; }
+.close-icon { position: absolute; right: 20px; font-size: 28px; color: #94a3b8; cursor: pointer; top: 5px; }
+.modal-inner { flex: 1; overflow-y: auto; padding: 20px; }
 
-.modal-header {
-    height: 50px; flex-shrink: 0;
-    display: flex; justify-content: center; align-items: center;
-    position: relative; border-bottom: 1px solid #f1f5f9;
-}
-.modal-handle { width: 40px; height: 5px; background: #dfe6e9; border-radius: 10px; }
-.close-icon { position: absolute; right: 20px; font-size: 30px; color: #b2bec3; cursor: pointer; padding: 10px; }
-
-.modal-inner {
-    flex: 1;
-    overflow-y: auto;
-    padding: 20px;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 80px;
-}
-
-.phrase-card {
-    background: #f8fafc; padding: 15px; border-radius: 12px;
-    margin-bottom: 12px; border-left: 4px solid #d63031;
-}
-.hun { color: #d63031; font-weight: bold; font-size: 16px; margin-bottom: 4px; }
-.chi { color: #334155; font-size: 14px; }
-/* 确保模态框内容区在手机上可以垂直滑动 */
-.modal-content {
-    background: white;
-    width: 90%;
-    max-height: 85vh; /* 稍微增加高度 */
-    border-radius: 25px;
-    padding: 20px;
-    overflow-y: auto; /* 关键：允许垂直滚动 */
-    -webkit-overflow-scrolling: touch; /* 优化 iOS 滑动体验 */
-    display: flex;
-    flex-direction: column;
-}
-
-/* 针对医疗思维图或长列表的容器 */
-.scene-scroll-area {
-    flex: 1;
-    overflow-y: auto;
-    padding-bottom: 20px;
-}
+/* 内容详情样式 */
+.detail-title { color: #1e293b; margin-bottom: 15px; }
+.docs-box { background: #f1f5f9; padding: 15px; border-radius: 15px; margin-bottom: 20px; border-left: 4px solid #00b894; }
+.docs-box p { margin: 0 0 8px 0; font-weight: bold; color: #475569; }
+.docs-box ul { margin: 0; padding-left: 20px; }
+.guide-box { background: #eff6ff; padding: 15px; border-radius: 15px; color: #1d4ed8; font-size: 14px; margin-bottom: 20px; }
+.section-label { display: flex; align-items: center; margin: 20px 0 10px; color: #1e293b; }
+.section-label span { width: 4px; height: 16px; background: #00b894; margin-right: 8px; border-radius: 2px; }
+.phrase-grid { display: grid; gap: 10px; }
+.phrase-card { background: #f8fafc; padding: 12px; border-radius: 12px; border: 1px solid #e2e8f0; }
+.phrase-card .hu { font-weight: bold; color: #1e293b; }
+.phrase-card .zh { color: #64748b; font-size: 13px; margin-top: 4px; }
+.tips-box { margin-top: 25px; padding: 15px; background: #fffbeb; border-radius: 12px; color: #b45309; font-size: 13px; }
