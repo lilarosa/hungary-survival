@@ -1,79 +1,60 @@
 body, html {
     margin: 0; padding: 0;
     width: 100%; height: 100%;
-    background-color: #CDE6D0; /* 大富翁经典绿背景 */
-    font-family: 'Arial', sans-serif;
-    overflow: hidden;
+    background-color: #CDE6D0; /* 大富翁绿 */
+    font-family: -apple-system, sans-serif;
+    overflow-x: hidden;
 }
 
 .game-container {
+    width: 100%;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding-top: 20px;
+    box-sizing: border-box;
+    padding: 10px;
 }
 
 .game-title {
-    font-size: 24px;
+    font-size: 28px;
     font-weight: 900;
     color: #2c3e50;
-    margin-bottom: 20px;
+    margin: 15px 0;
     text-shadow: 2px 2px white;
 }
 
-/* 棋盘核心：3x4 网格布局 */
+/* 棋盘自适应：铺满屏幕宽度 */
 .monopoly-board {
     display: grid;
-    grid-template-columns: repeat(3, 100px);
-    grid-template-rows: repeat(4, 110px);
-    gap: 8px;
+    width: 95vw; /* 占据屏幕宽度的95% */
+    max-width: 500px; /* 电脑端不至于太大 */
+    grid-template-columns: repeat(3, 1fr); /* 三列等分 */
+    grid-template-rows: repeat(4, auto); /* 高度自适应内容 */
+    gap: 6px;
     background: #2c3e50;
-    padding: 10px;
-    border: 5px solid #2c3e50;
-    border-radius: 10px;
+    padding: 6px;
+    border: 4px solid #2c3e50;
+    border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.3);
 }
 
-/* 格子基础样式 */
 .cell {
     background: #fdfdfd;
-    border: 1px solid #ccc;
-    position: relative;
+    min-height: 100px;
     display: flex;
     flex-direction: column;
+    border-radius: 4px;
+    overflow: hidden;
     cursor: pointer;
     transition: transform 0.1s;
 }
 
 .cell:active { transform: scale(0.95); }
 
-/* 彩色条 */
-.type-bar { height: 20px; width: 100%; border-bottom: 1px solid #2c3e50; }
-.yellow { background: #f1c40f; }
-.blue   { background: #3498db; }
-.green  { background: #2ecc71; }
-.orange { background: #e67e22; }
-.pink   { background: #fd79a8; }
-.purple { background: #9b59b6; }
-.red    { background: #e74c3c; }
-.gold   { background: #f39c12; }
-
-.content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    font-size: 11px;
-    font-weight: bold;
-    text-align: center;
-}
-
-.content span { font-size: 24px; margin-bottom: 4px; }
-
-/* 棋盘中心 */
+/* 中心区域占据 2-3 行的中间列 */
 .center-logo {
-    grid-column: 2 / 3;
+    grid-column: 2;
     grid-row: 2 / 4;
     background: #fdfdfd;
     display: flex;
@@ -81,22 +62,20 @@ body, html {
     justify-content: center;
     align-items: center;
     border: 2px dashed #bdc3c7;
+    padding: 5px;
 }
 
-.dice { font-size: 40px; animation: roll 2s infinite; }
-@keyframes roll {
-    0% { transform: rotate(0); }
-    20% { transform: rotate(90deg); }
-    40% { transform: rotate(180deg); }
-    100% { transform: rotate(360deg); }
-}
+.dice { font-size: 35px; animation: roll 3s infinite; }
 
-/* 之前复用的弹窗样式 (部分关键代码) */
+/* 弹窗及卡片样式 */
 .health-modal {
-    position: fixed; bottom: -100%; left: 0; width: 100%; height: 85%;
+    position: fixed; bottom: -100%; left: 0; width: 100%; height: 88%;
     background: white; z-index: 2000; border-radius: 25px 25px 0 0;
-    box-shadow: 0 -5px 20px rgba(0,0,0,0.2); transition: bottom 0.4s;
+    transition: bottom 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.1);
 }
 .health-modal.active { bottom: 0; }
-.modal-header { height: 50px; position: sticky; top: 0; background: white; border-bottom: 1px solid #eee; display: flex; justify-content: center; align-items: center; }
-.close-icon { position: absolute; right: 20px; font-size: 30px; cursor: pointer; padding: 10px; }
+
+.modal-inner { height: 100%; overflow-y: auto; padding: 20px; box-sizing: border-box; }
+.guide-card { background: #f1f2f6; border-radius: 12px; padding: 15px; margin-bottom: 15px; border-left: 5px solid #2ecc71; }
+.guide-card h3 { margin: 0 0 8px 0; color: #2c3e50; }
+.guide-card p { font-size: 14px; color: #57606f; margin: 4px 0; }

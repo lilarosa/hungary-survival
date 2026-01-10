@@ -3,7 +3,7 @@ body, html {
     width: 100%; height: 100%;
     background: #f0f7f7;
     font-family: -apple-system, sans-serif;
-    overflow: hidden;
+    overflow: hidden; /* 禁止背景滚动 */
 }
 
 .mindmap-wrapper {
@@ -11,11 +11,10 @@ body, html {
     width: 100vw; height: 100vh;
 }
 
-/* SVG 连线样式 */
 .mindmap-svg {
     position: absolute;
     width: 100%; height: 100%;
-    z-index: 0;
+    z-index: 1;
 }
 
 .mindmap-svg line {
@@ -24,7 +23,6 @@ body, html {
     stroke-dasharray: 4;
 }
 
-/* 节点通用 */
 .node {
     position: absolute;
     z-index: 10;
@@ -33,11 +31,7 @@ body, html {
     cursor: pointer;
 }
 
-/* 中心点 */
-.root {
-    top: 50%; left: 50%;
-}
-
+.root { top: 50%; left: 50%; }
 .main-circle {
     width: 90px; height: 90px;
     background: #00b894;
@@ -47,13 +41,8 @@ body, html {
     box-shadow: 0 0 20px rgba(0, 184, 148, 0.4);
     border: 4px solid white;
 }
+.root span { display: block; margin-top: 10px; font-weight: bold; color: #2d3436; }
 
-.root span {
-    display: block; margin-top: 10px;
-    font-weight: bold; color: #2d3436;
-}
-
-/* 分支点样式 */
 .branch .icon-box {
     width: 65px; height: 65px;
     background: white;
@@ -62,83 +51,50 @@ body, html {
     font-size: 30px;
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
     border: 2px solid #00b894;
-    transition: transform 0.2s;
 }
-
-.branch:active .icon-box { transform: scale(0.9); }
-
-.branch .label {
-    margin-top: 8px; font-size: 13px; font-weight: bold;
-    color: #2d3436; line-height: 1.2;
-}
-
+.branch .label { margin-top: 8px; font-size: 13px; font-weight: bold; color: #2d3436; line-height: 1.2; }
 .branch small { color: #636e72; font-weight: normal; font-size: 10px; }
 
-/* 节点位置布局 */
+/* 坐标位置 */
 .emergency { top: 15%; left: 50%; }
 .gp { top: 50%; left: 18%; }
 .pharmacy { top: 50%; left: 82%; }
 .specialist { top: 85%; left: 50%; }
 
-/* 详情弹窗 (底部抽屉效果) */
+/* 弹窗抽屉 */
 .health-modal {
     position: fixed;
     bottom: -100%; left: 0;
-    width: 100%; height: 85%;
+    width: 100%; height: 85vh;
     background: white;
     z-index: 1000;
-    transition: bottom 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    transition: bottom 0.4s cubic-bezier(0.18, 0.89, 0.32, 1);
     border-radius: 30px 30px 0 0;
     box-shadow: 0 -5px 25px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
 }
-
 .health-modal.active { bottom: 0; }
 
-.modal-inner {
-    padding: 25px; height: 100%; overflow-y: auto;
-}
 .modal-header {
-    position: sticky; /* 固定在顶部，随滑动停留 */
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 40px;
-    background: white; /* 遮住后面的内容 */
-    z-index: 1100;    /* 高于内容层 */
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    height: 50px; flex-shrink: 0;
+    display: flex; justify-content: center; align-items: center;
+    position: relative; border-bottom: 1px solid #f1f5f9;
 }
-.modal-handle {
-    width: 40px;
-    height: 5px;
-    background: #dfe6e9;
-    border-radius: 10px;
+.modal-handle { width: 40px; height: 5px; background: #dfe6e9; border-radius: 10px; }
+.close-icon { position: absolute; right: 20px; font-size: 30px; color: #b2bec3; cursor: pointer; padding: 10px; }
+
+.modal-inner {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 80px;
 }
 
 .phrase-card {
-    background: #f9f9f9;
-    padding: 15px; border-radius: 15px;
-    margin-bottom: 12px;
+    background: #f8fafc; padding: 15px; border-radius: 12px;
+    margin-bottom: 12px; border-left: 4px solid #d63031;
 }
-
-.hun { color: #d63031; font-weight: bold; font-size: 16px; margin-bottom: 5px; }
-.chi { color: #2d3436; font-size: 14px; }
-.close-icon {
-    position: absolute;
-    right: 15px;
-    top: 5px;
-    font-size: 35px;
-    color: #b2bec3;
-    line-height: 1;
-    cursor: pointer !important; /* 强制显示小手 */
-    padding: 10px;  /* 扩大点击热区，非常重要！ */
-    z-index: 1200;  /* 确保在最最上层 */
-    user-select: none;
-    -webkit-tap-highlight-color: transparent; /* 去除移动端点击阴影 */
-}
-
-.close-icon:active {
-    color: #2d3436;
-    transform: scale(0.9);
-}
+.hun { color: #d63031; font-weight: bold; font-size: 16px; margin-bottom: 4px; }
+.chi { color: #334155; font-size: 14px; }

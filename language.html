@@ -2,48 +2,154 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>匈语生存探索地图</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>匈语生存探索</title>
     <link rel="stylesheet" href="language.css">
 </head>
 <body>
 
-<div class="map-container">
-    <div class="map-inner">
-        <div class="poi oif" style="top: 25%; left: 30%;" onclick="showScene('oif')">
-            <div class="pin">🏛️</div><span>移民局</span>
+<div class="app-container">
+    <header class="dashboard-header">
+        <div class="header-content">
+            <h1>匈语生存宝典</h1>
+            <p>点击卡片学习核心场景对话</p>
         </div>
-        <div class="poi doctor" style="top: 38%; left: 60%;" onclick="showScene('doctor')">
-            <div class="pin">🏥</div><span>看医生</span>
-        </div>
-        <div class="poi market" style="top: 55%; left: 82%;" onclick="showScene('market')">
-            <div class="pin">🛒</div><span>超市</span>
-        </div>
-        <div class="poi housing" style="top: 72%; left: 22%;" onclick="showScene('housing')">
-            <div class="pin">🏠</div><span>房东邻居</span>
-        </div>
-        <div class="poi utility" style="top: 82%; left: 55%;" onclick="showScene('utility')">
-            <div class="pin">💡</div><span>水电邮局</span>
-        </div>
+    </header>
 
-        <div class="treasure" style="top: 45%; left: 45%;" onclick="openTreasure('Nincs (宁磁)', '<b>万能词：没有/没/空</b><br>Nincs pénz (没钱)<br>Nincs kaja (没吃的)')">
-            <div class="item">🍾</div>
-        </div>
-        <div class="treasure" style="top: 18%; left: 78%;" onclick="openTreasure('Kérek (开雷克)', '<b>万能词：我要/请给我</b><br>Kérek vizet (我要水)<br>Kérek szatyrot (要个袋子)')">
-            <div class="item">🎁</div>
-        </div>
-        <div class="treasure" style="top: 62%; left: 12%;" onclick="openTreasure('Hol van? (厚路晚)', '<b>万能公式：...在哪？</b><br>Hol van a bolt? (商店在哪？)<br>Hol van a WC? (厕所在哪？)')">
-            <div class="item">🗝️</div>
-        </div>
-        <div class="treasure" style="top: 88%; left: 82%;" onclick="openTreasure('Kész (开磁)', '<b>常用语：好了/搞定</b><br>吃完饭或办完手续，直接潇洒地说 Kész!')">
-            <div class="item">💰</div>
-        </div>
+    <main class="scroll-area">
+        <section class="section-block">
+            <h3 class="section-title">✨ 万能工具词</h3>
+            <div class="vocab-grid">
+                <div class="vocab-item" onclick="openTreasure('Nincs', '<b>万能词：没有/没/空</b><br>Nincs pénz (没钱)<br>Nincs kaja (没吃的)')">
+                    <div class="v-icon">🍾</div>
+                    <div class="v-label">没有</div>
+                </div>
+                <div class="vocab-item" onclick="openTreasure('Kérek', '<b>万能词：我要/请给我</b><br>Kérek vizet (我要水)<br>Kérek szatyrot (要个袋子)')">
+                    <div class="v-icon">🎁</div>
+                    <div class="v-label">我要</div>
+                </div>
+                <div class="vocab-item" onclick="openTreasure('Hol van?', '<b>万能公式：在哪？</b><br>Hol van a bolt? (商店在哪？)')">
+                    <div class="v-icon">🗝️</div>
+                    <div class="v-label">在哪</div>
+                </div>
+                <div class="vocab-item" onclick="openTreasure('Kész', '<b>常用语：好了/搞定</b><br>Kész! 办完或吃完直接说')">
+                    <div class="v-icon">💰</div>
+                    <div class="v-label">好了</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <h3 class="section-title">💎 进阶生存策略 (会员专享)</h3>
+            <div class="pro-tools-list">
+                <div id="btn-formula" class="pro-card lock" onclick="handleProClick('语序公式')">
+                    <div class="pro-meta">
+                        <span class="pro-tag">公式</span>
+                        <h4>20个永不出错的积木公式</h4>
+                    </div>
+                    <div class="pro-lock-icon">🔒</div>
+                </div>
+
+                <div id="btn-emotion" class="pro-card lock" onclick="handleProClick('情绪表达')">
+                    <div class="pro-meta">
+                        <span class="pro-tag">地道</span>
+                        <h4>情绪/同意的5种等级</h4>
+                    </div>
+                    <div class="pro-lock-icon">🔒</div>
+                </div>
+
+                <div id="btn-vocab500" class="pro-card" onclick="handleProClick('500词')">
+                    <div class="pro-meta">
+                        <span class="pro-tag">高频</span>
+                        <h4>核心生存 500 词</h4>
+                    </div>
+                    <div class="pro-lock-icon">🔒</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <h3 class="section-title">🗺️ 场景模拟</h3>
+            <div class="scene-stack">
+            <div class="scene-card office" onclick="showScene('office')">
+    <div class="scene-visual">☕</div>
+    <div class="scene-text">
+        <h4>同事闲聊 (Small Talk)</h4>
+        <p>问候、午饭、下班、周末</p>
     </div>
+    <div class="go-icon">→</div>
+</div>
+
+<div class="scene-card sightseeing" onclick="showScene('sightseeing')">
+    <div class="scene-visual">🎟️</div>
+    <div class="scene-text">
+        <h4>景点购票 (Jegy)</h4>
+        <p>票价、学生优惠、拍照限制</p>
+    </div>
+    <div class="go-icon">→</div>
+</div>
+
+<div class="scene-card restaurant" onclick="showScene('restaurant')">
+    <div class="scene-visual">🍽️</div>
+    <div class="scene-text">
+        <h4>餐厅点餐 (Étterem)</h4>
+        <p>订位、推荐、口味、结账</p>
+    </div>
+    <div class="go-icon">→</div>
+</div>
+                <div class="scene-card oif" onclick="showScene('oif')">
+                    <div class="scene-visual">🏛️</div>
+                    <div class="scene-text"><h4>移民局 (OIF)</h4><p>居留、地址报备</p></div>
+                    <div class="go-icon">→</div>
+                </div>
+                <div class="scene-card doctor" onclick="showScene('doctor')">
+                    <div class="scene-visual">🏥</div>
+                    <div class="scene-text"><h4>看医生 (Orvos)</h4><p>预约、描述症状</p></div>
+                    <div class="go-icon">→</div>
+                </div>
+                <div class="scene-card market" onclick="showScene('market')">
+                    <div class="scene-visual">🛒</div>
+                    <div class="scene-text"><h4>超市市场 (Bolt)</h4><p>结账、称重</p></div>
+                    <div class="go-icon">→</div>
+                </div>
+            </div>
+            <div class="scene-card housing" onclick="showScene('housing')">
+    <div class="scene-visual">🏠</div>
+    <div class="scene-text"><h4>房东与邻居</h4><p>维修、漏水、噪音投诉</p></div>
+    <div class="go-icon">→</div>
+</div>
+
+<div class="scene-card conflict" onclick="showScene('conflict')">
+    <div class="scene-visual">👊</div>
+    <div class="scene-text"><h4>维权还击</h4><p>应对歧视、录像、报警</p></div>
+    <div class="go-icon">→</div>
+</div>
+
+<div class="scene-card school" onclick="showScene('school')">
+    <div class="scene-visual">🏫</div>
+    <div class="scene-text"><h4>校园沟通</h4><p>接送孩子、请假、老师交流</p></div>
+    <div class="go-icon">→</div>
+</div>
+
+<div class="scene-card emergency" onclick="showScene('emergency')">
+    <div class="scene-visual">🚨</div>
+    <div class="scene-text"><h4>紧急维权</h4><p>警察事故、银行挂失</p></div>
+    <div class="go-icon">→</div>
+</div>
+
+<div class="scene-card shopping_pro" onclick="showScene('shopping_pro')">
+    <div class="scene-visual">⚖️</div>
+    <div class="scene-text"><h4>超市维权</h4><p>价格不对、投诉簿、退款</p></div>
+    <div class="go-icon">→</div>
+</div>
+        </section>
+    </main>
 </div>
 
 <div id="treasureBubble" class="treasure-bubble">
     <div id="bubbleTitle" class="bubble-title"></div>
     <div id="bubbleText" class="bubble-text"></div>
+    <button class="bubble-close" onclick="closeTreasure()">知道了</button>
 </div>
 
 <div id="studyModal" class="modal">
@@ -52,8 +158,6 @@
         <div id="modalContent"></div>
     </div>
 </div>
-
-<audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" preload="auto"></audio>
 
 <script src="language_data.js"></script>
 <script src="language.js"></script>

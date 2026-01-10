@@ -14,55 +14,60 @@
     <div class="monopoly-board">
         <div class="center-logo">
             <div class="dice">🎲</div>
-            <p>探索娱乐点</p>
+            <p style="font-size:12px; color:#666; font-weight:bold;">探索娱乐点</p>
         </div>
 
-        <div class="cell top start" onclick="showLeisureDetail('thermal')">
+        <div class="cell" onclick="showLeisureDetail('thermal')">
             <div class="type-bar yellow"></div>
-            <div class="content"><span>♨️</span><br>温泉</div>
+            <div class="content"><span>♨️</span>温泉</div>
         </div>
-        <div class="cell top" onclick="showLeisureDetail('winter_sports')">
+        <div class="cell" onclick="showLeisureDetail('winter_sports')">
             <div class="type-bar blue"></div>
-            <div class="content"><span>⛸️</span><br>滑冰</div>
+            <div class="content"><span>⛸️</span>滑冰</div>
         </div>
-        <div class="cell top" onclick="showLeisureDetail('zoo_circus')">
+        <div class="cell" onclick="showLeisureDetail('zoo_circus')">
             <div class="type-bar green"></div>
-            <div class="content"><span>🐘</span><br>动物园</div>
+            <div class="content"><span>🐘</span>动物园</div>
         </div>
 
-        <div class="cell right" onclick="showLeisureDetail('shopping')">
+        <div class="cell" onclick="showLeisureDetail('shopping')" style="grid-row: 2;">
             <div class="type-bar orange"></div>
-            <div class="content"><span>🛍️</span><br>商场</div>
+            <div class="content"><span>🛍️</span>商场</div>
         </div>
-        <div class="cell right" onclick="showLeisureDetail('kids_play')">
+        <div class="cell" onclick="showLeisureDetail('kids_play')" style="grid-row: 2; grid-column: 3;">
             <div class="type-bar pink"></div>
-            <div class="content"><span>🎡</span><br>游乐场</div>
+            <div class="content"><span>🎡</span>游乐场</div>
         </div>
 
-        <div class="cell bottom" onclick="showLeisureDetail('museums')">
+        <div class="cell" onclick="showLeisureDetail('museums')" style="grid-row: 3;">
             <div class="type-bar purple"></div>
-            <div class="content"><span>🎨</span><br>博物馆</div>
+            <div class="content"><span>🎨</span>博物馆</div>
         </div>
-        <div class="cell bottom" onclick="showLeisureDetail('nightlife')">
-            <div class="type-bar red"></div>
-            <div class="content"><span>🍺</span><br>酒吧</div>
+        <div class="cell" onclick="showLeisureDetail('outside_budapest')" style="grid-row: 3; grid-column: 3;">
+            <div class="type-bar gold"></div>
+            <div class="content"><span>🏰</span>外地景点</div>
         </div>
 
-        <div class="cell left" onclick="showLeisureDetail('chinese_ent')">
+        <div class="cell" onclick="showLeisureDetail('nightlife')">
+            <div class="type-bar red"></div>
+            <div class="content"><span>🍺</span>酒吧</div>
+        </div>
+        <div class="cell" onclick="showLeisureDetail('chinese_ent')">
             <div class="type-bar gold"></div>
-            <div class="content"><span>🎤</span><br>华人KTV</div>
+            <div class="content"><span>🎤</span>华人娱乐</div>
+        </div>
+        <div class="cell" style="background:#dfe6e9;">
+            <div class="content"><span>✨</span>敬请期待</div>
         </div>
     </div>
 </div>
 
 <div id="healthModal" class="health-modal">
-    <div class="modal-inner">
-        <div class="modal-header">
-            <div class="modal-handle"></div>
-            <span class="close-icon" onclick="closeHealthModal()">×</span>
-        </div>
-        <div id="healthContent"></div>
+    <div class="modal-header">
+        <div class="modal-handle"></div>
+        <div class="close-icon" onclick="closeHealthModal()">×</div>
     </div>
+    <div class="modal-inner" id="healthContent"></div>
 </div>
 
 <script src="leisure-data.js"></script>

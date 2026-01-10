@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>匈牙利求生指南 | Budapest Survival</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* 额外补充一点点必要的 widget 样式确保不溢出 */
+        .w-data { min-width: 0; flex: 1; }
+        .w-val { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    </style>
 </head>
 <body>
 
@@ -17,7 +22,7 @@
         
         <div class="survival-status-card">
             <div class="status-info">
-                <span>生存等级：新人小白</span>
+                <span id="levelName">生存等级：新人小白</span>
                 <span class="level-tag">LV.1</span>
             </div>
             <div class="progress-track">
@@ -31,21 +36,21 @@
             <span class="w-icon">🌦️</span>
             <div class="w-data">
                 <span class="w-label">布达佩斯</span>
-                <span class="w-val">12°C / 4°C</span>
+                <span class="w-val" id="weatherTemp">加载中..</span>
             </div>
         </div>
         <div class="widget">
             <span class="w-icon">💹</span>
             <div class="w-data">
-                <span class="w-label">实时汇率</span>
-                <span class="w-val">1¥ ≈ 51.2 Ft</span>
+                <span class="w-label">CNY/HUF</span>
+                <span class="w-val" id="exchangeRate">1¥ ≈ -- Ft</span>
             </div>
         </div>
-        <div class="widget urgent" onclick="window.location.href='tel:112'">
-            <span class="w-icon">🚨</span>
+        <div class="widget" onclick="showNewTip()">
+            <span class="w-icon">💡</span>
             <div class="w-data">
-                <span class="w-label">紧急求助</span>
-                <span class="w-val">112</span>
+                <span class="w-label">今日贴士</span>
+                <span class="w-val" id="dailyTip" style="font-size: 11px;">点我获取..</span>
             </div>
         </div>
     </section>
@@ -93,36 +98,80 @@
         <div class="dial-group">
             <a href="tel:107" class="dial-btn">👮 报警</a>
             <a href="tel:104" class="dial-btn">🚑 急救</a>
+            <a href="tel:112" class="dial-btn">🚨 综合</a>
             <a href="tel:+3614133300" class="dial-btn">🇨🇳 使馆</a>
         </div>
     </footer>
 </main>
 
 <script>
-    // 页面加载后自动跑进度条
+    // 1. 实时数据获取 (带缓存策略)
+    async function fetchRealtimeData() {
+        // 尝试从缓存读取
+        const cachedRate = localStorage.getItem('last_rate');
+        const cachedTemp = localStorage.getItem('last_temp');
+        if(cachedRate) document.getElementById('exchangeRate').innerText = cachedRate;
+        if(cachedTemp) document.getElementById('weatherTemp').innerText = cachedTemp;
+
+        try {
+            // 获取汇率
+            const rateRes = await fetch('https://open.er-api.com/v6/latest/CNY');
+            const rateData = await rateRes.json();
+            const hufRate = `1¥ ≈ ${rateData.rates.HUF.toFixed(1)} Ft`;
+            document.getElementById('exchangeRate').innerText = hufRate;
+            localStorage.setItem('last_rate', hufRate);
+
+            // 获取天气 (wttr 极简接口)
+            const weatherRes = await fetch('https://wttr.in/Budapest?format=%t');
+            const weatherText = await weatherRes.text();
+            const temp = weatherText.replace('+', '');
+            document.getElementById('weatherTemp').innerText = temp;
+            localStorage.setItem('last_temp', temp);
+        } catch (e) {
+            console.error("数据加载失败");
+        }
+    }
+
+    // 2. 今日贴士逻辑
+    const tips = [
+        "周日大部分超市关门早，请提前囤货。",
+        "打票机没打票被查到会罚款 12000+ Ft。",
+        "匈牙利餐厅水不是免费的，点餐前确认。",
+        "看到“Zárva”是关门，“Nyitva”是开门。",
+        "救护车全球通拨 112 反应最快。"
+    ];
+    function showNewTip() {
+        const tipEl = document.getElementById('dailyTip');
+        const randomTip = tips[Math.floor(Math.random() * tips.length)];
+        tipEl.innerText = randomTip;
+    }
+
+    // 3. 进度条与等级逻辑
+    function updateHomeProgress() {
+        const progress = localStorage.getItem('survivalProgress') || 25; // 默认25
+        const fill = document.getElementById('progressFill');
+        const label = document.getElementById('levelName');
+
+        if(fill) {
+            fill.style.width = progress + '%';
+        }
+        
+        if(label) {
+            if(progress > 80) label.innerText = "生存等级：匈牙利老炮";
+            else if(progress > 40) label.innerText = "生存等级：熟练居民";
+            else label.innerText = "生存等级：新人小白";
+        }
+    }
+
+    // 初始化加载
     window.onload = () => {
-        document.getElementById('progressFill').style.width = '25%';
+        fetchRealtimeData();
+        showNewTip();
+        updateHomeProgress();
     };
-    // 在 index.html 的 <script> 标签中加入
-function updateHomeProgress() {
-    const progress = localStorage.getItem('survivalProgress') || 0;
-    const fill = document.getElementById('progressFill');
-    const label = document.querySelector('.status-info span'); // 获取“新人小白”文字处
 
-    if(fill) {
-        fill.style.width = progress + '%';
-    }
-    
-    // 根据进度更改头衔
-    if(label) {
-        if(progress > 80) label.innerText = "生存等级：匈牙利老炮";
-        else if(progress > 40) label.innerText = "生存等级：熟练居民";
-        else label.innerText = "生存等级：新人小白";
-    }
-}
-
-// 每次回到主页时执行
-window.addEventListener('pageshow', updateHomeProgress);
+    // 每次从后台切回前台时刷新
+    window.addEventListener('pageshow', updateHomeProgress);
 </script>
 
 </body>
