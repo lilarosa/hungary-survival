@@ -1,8 +1,9 @@
+/* --- 基础设置 --- */
 body, html {
     margin: 0; padding: 0;
     width: 100%; height: 100%;
     background-color: #CDE6D0; /* 大富翁绿 */
-    font-family: -apple-system, sans-serif;
+    font-family: -apple-system, "SF Pro Text", sans-serif;
     overflow-x: hidden;
 }
 
@@ -24,13 +25,13 @@ body, html {
     text-shadow: 2px 2px white;
 }
 
-/* 棋盘自适应：铺满屏幕宽度 */
+/* --- 大富翁棋盘自适应布局 --- */
 .monopoly-board {
     display: grid;
-    width: 95vw; /* 占据屏幕宽度的95% */
-    max-width: 500px; /* 电脑端不至于太大 */
-    grid-template-columns: repeat(3, 1fr); /* 三列等分 */
-    grid-template-rows: repeat(4, auto); /* 高度自适应内容 */
+    width: 95vw;
+    max-width: 500px;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(4, auto);
     gap: 6px;
     background: #2c3e50;
     padding: 6px;
@@ -47,12 +48,11 @@ body, html {
     border-radius: 4px;
     overflow: hidden;
     cursor: pointer;
-    transition: transform 0.1s;
+    transition: transform 0.1s ease;
 }
 
 .cell:active { transform: scale(0.95); }
 
-/* 中心区域占据 2-3 行的中间列 */
 .center-logo {
     grid-column: 2;
     grid-row: 2 / 4;
@@ -67,15 +67,113 @@ body, html {
 
 .dice { font-size: 35px; animation: roll 3s infinite; }
 
-/* 弹窗及卡片样式 */
-.health-modal {
-    position: fixed; bottom: -100%; left: 0; width: 100%; height: 88%;
-    background: white; z-index: 2000; border-radius: 25px 25px 0 0;
-    transition: bottom 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.1);
+@keyframes roll {
+    0% { transform: rotate(0); }
+    20% { transform: rotate(90deg); }
+    40% { transform: rotate(180deg); }
+    100% { transform: rotate(360deg); }
 }
-.health-modal.active { bottom: 0; }
 
-.modal-inner { height: 100%; overflow-y: auto; padding: 20px; box-sizing: border-box; }
-.guide-card { background: #f1f2f6; border-radius: 12px; padding: 15px; margin-bottom: 15px; border-left: 5px solid #2ecc71; }
-.guide-card h3 { margin: 0 0 8px 0; color: #2c3e50; }
-.guide-card p { font-size: 14px; color: #57606f; margin: 4px 0; }
+/* --- 弹窗及卡片样式 (核心修复部分) --- */
+.health-modal {
+    position: fixed;
+    bottom: -100%;
+    left: 0;
+    width: 100%;
+    height: 88%;
+    background: white;
+    z-index: 9999; /* 确保在最上层 */
+    border-radius: 25px 25px 0 0;
+    transition: bottom 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.2);
+}
+
+.health-modal.active {
+    bottom: 0;
+}
+
+/* 弹窗头部固定区域 */
+.modal-header {
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative; /* 必须为 relative，让关闭按钮以此为基准 */
+    border-bottom: 1px solid #f1f2f6;
+    flex-shrink: 0;
+}
+
+.modal-handle {
+    width: 40px;
+    height: 5px;
+    background: #dfe6e9;
+    border-radius: 10px;
+}
+
+/* ❌ 关闭按钮：修复定位和点击范围 */
+.close-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 32px;
+    color: #b2bec3;
+    cursor: pointer;
+    width: 44px; /* 增大点击面积 */
+    height: 44px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.close-icon:active {
+    color: #2c3e50;
+    transform: translateY(-50%) scale(0.9);
+}
+
+/* 弹窗内部滚动区域 */
+.modal-inner {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch; /* 优化iOS滑动 */
+}
+
+/* 详情卡片样式 */
+.guide-card {
+    background: #f1f2f6;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-left: 5px solid #2ecc71;
+}
+
+.guide-card h3 { margin: 0 0 8px 0; color: #2c3e50; font-size: 18px; }
+.guide-card p { font-size: 14px; color: #57606f; margin: 4px 0; line-height: 1.5; }
+
+/* 匈语话术条目 */
+.phrase-item {
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    border: 1px solid #f1f5f9;
+}
+
+.phrase-item .hu {
+    color: #d63031;
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.phrase-item .zh {
+    color: #64748b;
+    font-size: 13px;
+}

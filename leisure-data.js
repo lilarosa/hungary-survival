@@ -9,6 +9,22 @@ const leisureData = {
             { h: "Hány fokos a víz?", c: "水温是多少？" }
         ]
     },
+    // 确保这个 key 叫 "bar"
+nightlife: {
+        title: "🍺 酒吧与夜生活 (Sórakozás)",
+        process: "匈牙利有着独特的‘废墟酒吧’(Ruin Pub)文化。在布达佩斯，第七区是酒吧最集中的地方。通常直接入座或在吧台点餐。",
+        docs: "身份证/护照 (进场可能查验), 银行卡",
+        notes: "⚠️ 潜规则：匈牙利喝啤酒传统上是不碰杯的（源于1848年历史）。在毁坏酒吧请注意保管好个人财物。",
+        list: [
+            { "h": "Egy korsó sört kérek.", "c": "请给我一杯大杯啤酒(0.5L)。" },
+            { "h": "Egy pohár sört kérek.", "c": "请给我一杯小杯啤酒(0.3L)。" },
+            { "h": "Kérek egy Fröccsöt!", "c": "我要一杯苏打调酒(苏打+白葡)。" },
+            { "h": "Fizetni szeretnék.", "c": "我想买单。" },
+            { "h": "Egészségedre!", "c": "干杯！" }
+        ]
+    },
+    
+
     winter_sports: {
         title: "⛸️ 滑冰与户外 (Ice Skating)",
         process: "<strong>攻略：</strong><br>1. 城市公园滑冰场全欧最美。<br>2. 建议提前网上购票。",
