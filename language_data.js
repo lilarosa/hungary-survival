@@ -310,23 +310,189 @@ const proFormulas = [
 ];
 
 const vocab500Data = [
-    { cat: "🍴 基础生存 (饮食/购物)", list: [
-        {h: "Víz", z: "水"}, {h: "Kenyér", z: "面包"}, {h: "Tej", z: "牛奶"},
-        {h: "Szatyor", z: "购物袋"}, {h: "Sajt", z: "奶酪"}, {h: "Hús", z: "肉"},
-        {h: "Tojás", z: "鸡蛋"}, {h: "Gyümölcs", z: "水果"}, {h: "Zöldség", z: "蔬菜"},
-        {h: "Cukor", z: "糖"}, {h: "Só", z: "盐"}, {h: "Olaj", z: "油"}
-    ]},
-    { cat: "🏠 居家与办事", list: [
-        {h: "Kulcs", z: "钥匙"}, {h: "Ajtó", z: "门"}, {h: "Meleg víz", z: "热水"},
-        {h: "Fűtés", z: "暖气"}, {h: "Számla", z: "账单"}, {h: "Csekk", z: "支票/缴费单"},
-        {h: "Papír", z: "纸/材料"}, {h: "Időpont", z: "预约"}, {h: "Sorszám", z: "排队号"},
-        {h: "Aláírás", z: "签名"}, {h: "Pénz", z: "钱"}, {h: "Bankkártya", z: "银行卡"}
-    ]},
-    { cat: "🚑 紧急与身体", list: [
-        {h: "Segítség!", z: "救命/帮助"}, {h: "Orvos", z: "医生"}, {h: "Gyógyszer", z: "药"},
-        {h: "Kórház", z: "医院"}, {h: "Rendőrség", z: "警察局"}, {h: "Láz", z: "发烧"},
-        {h: "Fájdalom", z: "疼痛"}, {h: "Vér", z: "血"}, {h: "Baleset", z: "事故"}
-    ]}
+    {
+        cat: "超市",
+        list: [
+            { h: "Tej", z: "牛奶" },
+            { h: "Kenyér", z: "面包" },
+            { h: "Tojás", z: "鸡蛋" },
+            { h: "Víz (Savas)", z: "有气水(蓝盖)" },
+            { h: "Víz (Mentes)", z: "无气水(粉盖)" },
+            { h: "Csirke", z: "鸡肉" },
+            { h: "Sertés", z: "猪肉" },
+            { h: "Marha", z: "牛肉" },
+            { h: "Zöldség", z: "蔬菜" },
+            { h: "Gyümölcs", z: "水果" },
+            { h: "Sajt", z: "奶酪" },
+            { h: "Vaj", z: "黄油" },
+            { h: "Liszt", z: "面粉" },
+            { h: "Cukor", z: "糖" },
+            { h: "Só", z: "盐" },
+            { h: "Olaj", z: "油" },
+            { h: "Rizs", z: "米饭/大米" },
+            { h: "Tészta", z: "面条/意面" },
+            { h: "Zacskó", z: "袋子" },
+            { h: "Akció", z: "打折/促销" },
+            { h: "Blokk", z: "收据" },
+            { h: "Bankkártya", z: "银行卡" },
+            { h: "Készpénz", z: "现金" },
+            { h: "Önkiszolgáló", z: "自助结账" }
+        ]
+    },
+    {
+        cat: "交通",
+        list: [
+            { h: "Jegy", z: "车票" },
+            { h: "Bérlet", z: "月票/季票" },
+            { h: "Megálló", z: "站台" },
+            { h: "Átszállás", z: "换乘" },
+            { h: "Kijárat", z: "出口" },
+            { h: "Bejárat", z: "入口" },
+            { h: "Menetrend", z: "时刻表" },
+            { h: "Késés", z: "晚点" },
+            { h: "Ellenőr", z: "查票员" },
+            { h: "Vágány", z: "月台/轨道号" },
+            { h: "Villamos", z: "有轨电车" },
+            { h: "Metró", z: "地铁" },
+            { h: "Busz", z: "公交车" },
+            { h: "HÉV", z: "城铁" },
+            { h: "Repülőtér", z: "机场" },
+            { h: "Pályaudvar", z: "火车站" }
+        ]
+    },
+    {
+        cat: "医疗健康",
+        list: [
+            { h: "Gyógyszertár / Patika", z: "药店" },
+            { h: "Recept", z: "处方" },
+            { h: "Lázmérő", z: "体温计" },
+            { h: "Fájdalomcsillapító", z: "止痛药" },
+            { h: "Vitamin", z: "维生素" },
+            { h: "Maszk", z: "口罩" },
+            { h: "Időpont", z: "预约" },
+            { h: "Vérvétel", z: "抽血" },
+            { h: "Fogorvos", z: "牙医" },
+            { h: "Szemészet", z: "眼科" },
+            { h: "Allergia", z: "过敏" },
+            { h: "Köhögés", z: "咳嗽" }
+        ]
+    },
+    {
+        cat: "居家租房",
+        list: [
+            { h: "Lakás", z: "公寓/房子" },
+            { h: "Bérleti díj", z: "房租" },
+            { h: "Rezsi", z: "物业杂费(水电暖)" },
+            { h: "Kaució", z: "押金" },
+            { h: "Szerződés", z: "合同" },
+            { h: "Kulcs", z: "钥匙" },
+            { h: "Klíma", z: "空调" },
+            { h: "Fűtés", z: "暖气" },
+            { h: "Internet", z: "网络" },
+            { h: "Mosógép", z: "洗衣机" },
+            { h: "Hűtőszekrény", z: "冰箱" },
+            { h: "Emelet", z: "楼层" },
+            { h: "Lift", z: "电梯" },
+            { h: "Szemét", z: "垃圾" }
+        ]
+    },
+    {
+        cat: "情绪反馈",
+        list: [
+            { h: "Boldog", z: "开心的" },
+            { h: "Szomorú", z: "难过的" },
+            { h: "Fáradt", z: "累的" },
+            { h: "Éhes", z: "饿的" },
+            { h: "Szomjas", z: "渴的" },
+            { h: "Dühös", z: "生气的" },
+            { h: "Félek", z: "我害怕" },
+            { h: "Izgalmas", z: "兴奋的/刺激的" },
+            { h: "Unalmas", z: "无聊的" },
+            { h: "Tökéletes!", z: "完美！" },
+            { h: "Rendben", z: "好的/没问题" },
+            { h: "Sajnálom", z: "很抱歉/遗憾" }
+        ]
+    },
+    {
+        cat: "餐厅",
+        list: [
+            { h: "Étlap", z: "菜单" },
+            { h: "Számla", z: "买单/账单" },
+            { h: "Pohár", z: "杯子" },
+            { h: "Kávé", z: "咖啡" },
+            { h: "Tea", z: "茶" },
+            { h: "Sör", z: "啤酒" },
+            { h: "Bor", z: "葡萄酒" },
+            { h: "Üdítő", z: "软饮/汽水" },
+            { h: "Csípős", z: "辣的" },
+            { h: "Finom", z: "美味的" },
+            { h: "Asztal", z: "桌子" },
+            { h: "Pincér", z: "服务员" },
+            { h: "Foglalás", z: "预订" },
+            { h: "Elvitelre", z: "打包外带" },
+            { h: "Helyben", z: "在此食用" },
+            { h: "Étterem", z: "餐厅" }
+        ]
+    },
+    {
+        cat: "生活办事",
+        list: [
+            { h: "Cím", z: "地址" },
+            { h: "Telefonszám", z: "电话号码" },
+            { h: "Lakcímkártya", z: "地址卡" },
+            { h: "Időpont", z: "预约时间" },
+            { h: "Iroda", z: "办公室" },
+            { h: "Posta", z: "邮局" },
+            { h: "Csomag", z: "包裹" },
+            { h: "Bélyegző", z: "印章" },
+            { h: "Aláírás", z: "签名" },
+            { h: "Nyitva", z: "营业中" },
+            { h: "Zárva", z: "已关门" },
+            { h: "Ünnepnap", z: "节假日" },
+            { h: "Ingyen", z: "免费" },
+            { h: "WC / Mosdó", z: "厕所" }
+        ]
+    },
+    {
+        cat: "方位寻找",
+        list: [
+            { h: "Hol van?", z: "在哪里？" },
+            { h: "Itt", z: "这里" },
+            { h: "Ott", z: "那里" },
+            { h: "Balra", z: "左转" },
+            { h: "Jobbra", z: "右转" },
+            { h: "Egyenesen", z: "直走" },
+            { h: "Közel", z: "近" },
+            { h: "Messze", z: "远" },
+            { h: "Emelet", z: "楼层" },
+            { h: "Földszint", z: "一楼/地面层" },
+            { h: "Lift", z: "电梯" },
+            { h: "Lépcső", z: "楼梯" },
+            { h: "Utca", z: "街道" },
+            { h: "Tér", z: "广场" }
+        ]
+    },
+    {
+        cat: "社交常用",
+        list: [
+            { h: "Szia!", z: "你好/再见(非正式)" },
+            { h: "Jó napot!", z: "你好(正式)" },
+            { h: "Jó reggelt!", z: "早上好" },
+            { h: "Jó estét!", z: "晚上好" },
+            { h: "Jó éjszakát!", z: "晚安" },
+            { h: "Köszönöm", z: "谢谢" },
+            { h: "Szívesen", z: "不客气" },
+            { h: "Bocsánat", z: "抱歉/对不起" },
+            { h: "Elnézést", z: "劳驾/打扰一下" },
+            { h: "Igen", z: "是" },
+            { h: "Nem", z: "不" },
+            { h: "Tessék", z: "请/给你(给东西时)" },
+            { h: "Nem értem", z: "我不明白" },
+            { h: "Beszél angolul?", z: "你会说英语吗？" },
+            { h: "Hogy vagy?", z: "你好吗？" },
+            { h: "Viszlát!", z: "再见(正式)" }
+        ]
+    }
 ];
 
 const emotionData = [

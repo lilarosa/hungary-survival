@@ -30,9 +30,19 @@ body { font-family: sans-serif; background: var(--bg); margin: 0; padding-bottom
 }
 .v-icon { font-size: 22px; } .v-label { font-size: 11px; font-weight: bold; }
 
-.pro-card { background: white; padding: 18px; border-radius: 20px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border: 1px solid #e2e8f0; }
-.pro-card.lock { background: #f1f5f9; border-style: dashed; }
-.pro-tag { background: var(--p); color: white; font-size: 10px; padding: 2px 6px; border-radius: 5px; }
+.feature-card { 
+    background: white; 
+    padding: 18px; 
+    border-radius: 20px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 12px; 
+    border: 1px solid #e2e8f0; 
+    transition: transform 0.2s;
+}
+.feature-card:active { transform: scale(0.98); }
+
 
 .scene-card { background: white; display: flex; align-items: center; padding: 15px; border-radius: 20px; margin-bottom: 10px; }
 .scene-visual { font-size: 24px; margin-right: 15px; width: 50px; height: 50px; background: #eff6ff; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
@@ -50,10 +60,6 @@ body { font-family: sans-serif; background: var(--bg); margin: 0; padding-bottom
 .dialog-item { background: #f1f5f9; padding: 12px; border-radius: 12px; margin-bottom: 10px; border-left: 4px solid var(--p); }
 .dialog-item .hu { font-weight: bold; margin: 0; color: #1e293b; }
 .dialog-item .zh { font-size: 13px; color: #64748b; margin: 5px 0 0; }
-
-.paywall-box { text-align: center; }
-.qr-placeholder { width: 150px; height: 150px; background: #eee; margin: 20px auto; display: flex; align-items: center; justify-content: center; }
-.unlock-btn { background: var(--p); color: white; border: none; padding: 12px 25px; border-radius: 10px; font-weight: bold; }
 
 .treasure-bubble { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0); width: 80%; background: white; padding: 25px; border-radius: 25px; z-index: 2000; transition: 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28); text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
 .treasure-bubble.active { transform: translate(-50%, -50%) scale(1); }
@@ -188,4 +194,33 @@ body { font-family: sans-serif; background: var(--bg); margin: 0; padding-bottom
 .back-home-btn .icon {
     margin-right: 4px;
     font-size: 16px;
+}
+/* 词条展示动画 */
+.vocab-card.revealed {
+    background: white !important;
+    border-color: #10b981 !important;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.1);
+}
+
+.vocab-card.revealed .zh-word {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
+.vocab-card.revealed .tap-hint {
+    display: none;
+}
+.vocab-card {
+    /* ...原有样式... */
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* 增加回弹感 */
+}
+
+.vocab-card:active {
+    transform: scale(0.95); /* 点击时的按压缩放效果 */
+}
+
+.vocab-card.revealed {
+    transform: scale(1.02);
+    background: #ffffff;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08); /* 翻开后阴影加深，更有“浮起”感 */
 }
