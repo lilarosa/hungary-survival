@@ -26,3 +26,10 @@ A practical web app for expats in Hungary, covering everyday life, safety, and o
 
 ## EN: Demo
 - https://lilarosa.github.io/hungary-survival/
+
+
+## Versionen
+
+Dieses Repository enthält eine eigenständige Version des Guides. Eine weitere Version ist in der [Projektgalerie](https://lilarosa.github.io/frontend-projects/projects/02_hungary-survival/) enthalten; deren [Quellcode](https://github.com/lilarosa/frontend-projects/tree/main/projects/02_hungary-survival) liegt in `frontend-projects`.
+
+Die Dateien unterscheiden sich. Änderungen werden nicht automatisch zwischen den beiden Repositories übertragen. Für Änderungen an der Galerie bitte deren Quellcode verwenden.
